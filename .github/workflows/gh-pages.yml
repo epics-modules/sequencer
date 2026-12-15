@@ -30,12 +30,18 @@ jobs:
     - uses: actions/checkout@v6
       with:
         submodules: true
+    # blockdiag needs Pillow<10, which has no wheels for recent Python versions
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.11"
     - name: "apt-get install"
       run: |
         sudo apt-get update
-        sudo apt-get -y install re2c sphinx latexmk texlive-fonts-recommended \
-        texlive-latex-recommended texlive-latex-extra libjpeg-dev zlib1g-dev
-        sudo pip3 install sphinxcontrib-blockdiag "Pillow<10.0.0"
+        sudo apt-get -y install re2c latexmk texlive-fonts-recommended \
+        texlive-latex-recommended texlive-latex-extra
+    - name: "pip install"
+      run: |
+        python -m pip install sphinx sphinxcontrib-blockdiag "Pillow<10.0.0" "setuptools<81"
     - name: Prepare and compile dependencies
       run: python .ci/cue.py prepare
     - name: Build documentation
@@ -53,6 +59,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     name: Deploy on Pages
     # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
     permissions:
