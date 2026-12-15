@@ -27,6 +27,8 @@ jobs:
       CI_CROSS_TARGETS: ${{ matrix.cross }}
       EXTRA: ${{ matrix.extra }}
       TEST: ${{ matrix.test }}
+      USR_CFLAGS: ${{ matrix.usr_cflags }}
+      USR_CXXFLAGS: ${{ matrix.usr_cxxflags }}
       VV: "1"
 
     strategy:
@@ -49,12 +51,18 @@ jobs:
             cmp: gcc
             configuration: default
             base: "3.15"
+            # old Base does not compile with gcc >= 15 defaults (C23)
+            usr_cflags: "-std=gnu17"
+            usr_cxxflags: "-Wno-template-body"
             name: "Ub-22 gcc base-3.15"
 
           - os: ubuntu-latest
             cmp: gcc
             configuration: default
             base: "3.14"
+            # old Base does not compile with gcc >= 15 defaults (C23)
+            usr_cflags: "-std=gnu17"
+            usr_cxxflags: "-Wno-template-body"
             name: "Ub-22 gcc base-3.14"
 
           - os: ubuntu-latest
