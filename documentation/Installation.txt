@@ -49,7 +49,7 @@ Releases are available here:
 
    https://github.com/epics-modules/sequencer/tags
 
-The current stable release is `2.2.9`_. Please take a look at the
+The current stable release is `2.2.10`_. Please take a look at the
 `VersioningPolicy` if you are unsure whether to upgrade to
 a new release.
 
@@ -63,6 +63,7 @@ Here are all releases for version 2.2:
    ========== ======================= ============================
    Version    Release Notes           Known Problems
    ========== ======================= ============================
+   `2.2.10`_  `Release_Notes_2.2.10`  n/a
    `2.2.9`_   `Release_Notes_2.2.9`   n/a
    `2.2.8`_   `Release_Notes_2.2.8`   n/a
    `2.2.7`_   `Release_Notes_2.2.7`   `Known_Problems_2.2.7`
@@ -80,6 +81,7 @@ If you want to help testing, please clone ::
 
 See `Contribute`_ for a short description how to prepare changes.
 
+.. _2.2.10: https://github.com/epics-modules/sequencer/releases/tag/R2-2-10
 .. _2.2.9: https://github.com/epics-modules/sequencer/releases/tag/R2-2-9
 .. _2.2.8: https://github.com/epics-modules/sequencer/releases/tag/R2-2-8
 .. _2.2.7: https://github.com/epics-modules/sequencer/releases/tag/R2-2-7
