@@ -39,13 +39,13 @@ jobs:
             cmp: gcc
             configuration: default
             base: "7.0"
-            name: "Ub-22 gcc base-7.0"
+            name: "Ubuntu gcc base-7.0"
 
           - os: ubuntu-latest
             cmp: clang
             configuration: default
             base: "7.0"
-            name: "Ub-22 clang base-7.0"
+            name: "Ubuntu clang base-7.0"
 
           - os: ubuntu-latest
             cmp: gcc
@@ -54,7 +54,7 @@ jobs:
             # old Base does not compile with gcc >= 15 defaults (C23)
             usr_cflags: "-std=gnu17"
             usr_cxxflags: "-Wno-template-body"
-            name: "Ub-22 gcc base-3.15"
+            name: "Ubuntu gcc base-3.15"
 
           - os: ubuntu-latest
             cmp: gcc
@@ -63,14 +63,14 @@ jobs:
             # old Base does not compile with gcc >= 15 defaults (C23)
             usr_cflags: "-std=gnu17"
             usr_cxxflags: "-Wno-template-body"
-            name: "Ub-22 gcc base-3.14"
+            name: "Ubuntu gcc base-3.14"
 
           - os: ubuntu-latest
             cmp: gcc
             configuration: default
             cross: "RTEMS-pc686-qemu@5"
             base: "7.0"
-            name: "Ub-22 gcc + RT-5.1 pc686 base-7.0"
+            name: "Ubuntu gcc + RT-5.1 pc686 base-7.0"
 
           - os: macos-latest
             cmp: clang
