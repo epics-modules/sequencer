@@ -12,7 +12,7 @@
         int _status = expr;\
         if (!(_status & CA_M_SUCCESS)) {\
             (x)->msg = ca_message(_status);\
-            errlogSevPrintf(sevrFromCA(_status), "%s: %s", #expr, ca_message(_status));\
+            errlogSevPrintf(sevrFromCA(_status), "%s: %s\n", #expr, ca_message(_status));\
             return statFromCA(_status);\
         }\
     }
